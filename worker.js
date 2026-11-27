@@ -45,7 +45,7 @@ async function idEtiqueta(env, nombre) {
   const existente = (lista.data.items || []).find(t => t.name === nombre);
   if (existente) return existente.id;
   const nueva = await systeme(env, 'POST', '/tags', { name: nombre });
-  if (!nueva.ok) throw new Error('No se pudo crear la etiqueta (' + nueva.status + ')');
+  if (!nueva.ok) throw new Error('etiqueta ' + nueva.status + ' ' + JSON.stringify(nueva.data).slice(0, 300));
   return nueva.data.id;
 }
 
@@ -61,14 +61,14 @@ async function enviarASysteme(env, r) {
   } else {
     const buscado = await systeme(env, 'GET', '/contacts?limit=10&email=' + encodeURIComponent(r.correo));
     const c = (buscado.data.items || []).find(x => (x.email || '').toLowerCase() === r.correo.toLowerCase());
-    if (!c) throw new Error('No se pudo crear ni encontrar el contacto (' + creado.status + ')');
+    if (!c) throw new Error('contacto ' + creado.status + ' ' + JSON.stringify(creado.data).slice(0, 300));
     id = c.id;
   }
 
   // 2. Ponerle la etiqueta (dispara las automatizaciones de Systeme.io)
   const tagId = await idEtiqueta(env, env.SYSTEME_TAG || 'IM01-reserva');
   const t = await systeme(env, 'POST', `/contacts/${id}/tags`, { tagId });
-  if (!t.ok && t.status !== 422) throw new Error('No se pudo etiquetar el contacto (' + t.status + ')');
+  if (!t.ok && t.status !== 422) throw new Error('etiquetar ' + t.status + ' ' + JSON.stringify(t.data).slice(0, 300));
   return id;
 }
 
@@ -107,6 +107,7 @@ async function guardarReserva(request, env, ctx) {
 
   console.log('RESERVA', JSON.stringify(reserva));
   let guardada = false;
+  let estadoSysteme = 'sin clave';
 
   // 1. Base de datos de Cloudflare (no se pierde ninguna)
   if (env.RESERVAS) {
@@ -121,8 +122,9 @@ async function guardarReserva(request, env, ctx) {
     try {
       const contactoId = await enviarASysteme(env, reserva);
       console.log('Systeme.io OK, contacto', contactoId);
+      estadoSysteme = 'ok';
       guardada = true;
-    } catch (e) { console.error('Systeme.io falló:', e.message); }
+    } catch (e) { estadoSysteme = 'error: ' + e.message; console.error('Systeme.io falló:', e.message); }
   }
 
   // 3. Webhook opcional (en segundo plano)
@@ -137,7 +139,7 @@ async function guardarReserva(request, env, ctx) {
   if ((env.RESERVAS || env.SYSTEME_API_KEY) && !guardada) {
     return json({ ok: false, error: 'No se pudo guardar' }, 502);
   }
-  return json({ ok: true, id: reserva.id });
+  return json({ ok: true, id: reserva.id, systeme: estadoSysteme });
 }
 
 export default {

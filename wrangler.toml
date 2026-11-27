@@ -3,6 +3,10 @@ name = "calmadamente"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
+# Registros del Worker (Observability → Logs)
+[observability]
+enabled = true
+
 [assets]
 directory = "."
 binding = "ASSETS"
