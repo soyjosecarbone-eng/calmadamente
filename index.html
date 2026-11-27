@@ -136,9 +136,10 @@
           <legend><span class="circulo">1</span> Cuéntame tu consulta y el motivo</legend>
           <label class="visualmente-oculto" for="r-motivo">Tu consulta y el motivo</label>
           <textarea id="r-motivo" rows="5" placeholder="Escribe con toda confianza: qué está pasando, qué te gustaría entender o decidir…"></textarea>
+          <div class="campo"><label for="r-nombre">Tu nombre</label><input type="text" id="r-nombre" autocomplete="given-name"></div>
           <div class="dos-campos">
-            <div class="campo"><label for="r-nombre">Tu nombre</label><input type="text" id="r-nombre" autocomplete="given-name"></div>
-            <div class="campo"><label for="r-contacto">Tu WhatsApp o correo</label><input type="text" id="r-contacto" autocomplete="tel" placeholder="Para confirmarte el día y la hora"></div>
+            <div class="campo"><label for="r-correo">Tu correo</label><input type="email" id="r-correo" autocomplete="email" inputmode="email" placeholder="Para enviarte la confirmación"></div>
+            <div class="campo"><label for="r-whatsapp">Tu WhatsApp (opcional)</label><input type="tel" id="r-whatsapp" autocomplete="tel" inputmode="tel" placeholder="Ej.: +58 414 1234567"></div>
           </div>
         </fieldset>
 

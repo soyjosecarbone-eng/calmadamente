@@ -144,12 +144,14 @@ $('form-reserva').addEventListener('submit', async ev => {
   ev.preventDefault();
   const e = $('r-error'); e.hidden = true;
   const falla = t => { e.textContent = t; e.hidden = false; };
-  const motivo = $('r-motivo').value.trim(), nombre = $('r-nombre').value.trim(), contacto = $('r-contacto').value.trim();
+  const motivo = $('r-motivo').value.trim(), nombre = $('r-nombre').value.trim(), correo = $('r-correo').value.trim(), whatsapp = $('r-whatsapp').value.trim();
+  const contacto = correo + (whatsapp ? ' · WhatsApp ' + whatsapp : '');
   const temas = Array.from(document.querySelectorAll('.tema[aria-pressed="true"]')).map(b => b.textContent);
   const pago = document.querySelector('input[name="pago"]:checked');
   if(motivo.length < 10) return falla('Cuéntame un poco más de tu consulta: con una o dos frases es suficiente.');
   if(!nombre) return falla('Escribe tu nombre.');
-  if(contacto.length < 6) return falla('Escribe tu WhatsApp o tu correo para confirmarte el día y la hora.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return falla('Escribe un correo válido: ahí te llega la confirmación de tu consulta.');
+  if(whatsapp && whatsapp.replace(/\D/g,'').length < 7) return falla('Revisa tu número de WhatsApp o déjalo vacío.');
   if(!temas.length) return falla('Elige al menos un tema de tu consulta.');
   if(!pago) return falla('Elige cómo quieres pagar.');
 
@@ -157,7 +159,7 @@ $('form-reserva').addEventListener('submit', async ev => {
   const boton = $('r-enviar'); boton.disabled = true; const textoBoton = boton.textContent; boton.textContent = 'Enviando…';
   const params = new URLSearchParams(location.search);
   const datos = {
-    nombre, contacto, motivo, temas, pago: pago.value,
+    nombre, correo, whatsapp, motivo, temas, pago: pago.value,
     mapa: ultimo ? {fecha: ultimo.fecha, numero: ultimo.r.num, arcano: ultimo.r.par.rom + ' · ' + ultimo.r.par.arc} : null,
     utm: {source: params.get('utm_source') || '', medium: params.get('utm_medium') || '', campaign: params.get('utm_campaign') || ''},
     web: ''

@@ -9,7 +9,14 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 run_worker_first = ["/api/*"]
 
-# Opcional: guardar cada reserva en Workers KV
-# [[kv_namespaces]]
-# binding = "RESERVAS"
-# id = "PEGA_AQUI_EL_ID"
+# Base de datos donde se guarda cada reserva (Workers KV «calmadamente-reservas»)
+[[kv_namespaces]]
+binding = "RESERVAS"
+id = "3f14f10db9c4410facd958ba3c64576d"
+
+# Etiqueta que recibe en Systeme.io cada persona que reserva
+[vars]
+SYSTEME_TAG = "IM01-reserva"
+
+# La clave de Systeme.io NO va aquí: se guarda como secreto en Cloudflare
+# (Worker calmadamente → Settings → Variables and Secrets → SYSTEME_API_KEY, tipo Secret)
