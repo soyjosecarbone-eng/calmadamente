@@ -1,0 +1,2 @@
+# calmadamente
+Astrología | Tarot | Numerología
