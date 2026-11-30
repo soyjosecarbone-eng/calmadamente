@@ -1,203 +1,190 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tu mapa en calma · Calmadamente</title>
-<meta name="description" content="Escribe tu nombre y tu fecha de nacimiento y descubre tu número gobernante, tu arcano mayor y lo que los une. Gratis y al instante.">
-<meta name="theme-color" content="#FCCD3A">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Tu mapa en calma · Tu número tiene una carta">
-<meta property="og:description" content="Tu número gobernante, tu arcano mayor y lo que los une. Gratis y al instante.">
-<meta property="og:locale" content="es_ES">
+<title>Calmadamente · Recursos gratis</title>
+<meta name="description" content="Tarot, numerología y espiritualidad para conocerte con calma. Calcula tu mapa y entra gratis a la comunidad.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FCCD3A">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Caveat:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500&display=swap">
-<link rel="stylesheet" href="/estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&amp;family=Caveat:wght@500;700&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Montserrat:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1813;text-decoration:none}
+a:hover{color:#1C1813}
+.tarjeta{transition:transform .15s ease, box-shadow .15s ease}
+.tarjeta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #1C1813}
+.tarjeta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1C1813}
+.tarjeta:focus-visible{outline:3px solid #1C1813;outline-offset:4px}
+</style>
+
+<style>html,body{margin:0;background:#FCCD3A}</style>
 </head>
 <body>
-<div class="pagina">
-  <div class="logo">
-    <svg viewBox="348 278 560 560" aria-hidden="true"><g fill="none" stroke="#1C1813" stroke-linecap="round" stroke-linejoin="round"><path d="M680 341A229 229 0 0 0 391 512" stroke-width="11"></path><path d="M390 592A229 229 0 0 0 725 756" stroke-width="11"></path><path d="M672 548C660 470 680 380 735 357C770 343 810 360 826 390C832 400 838 405 846 408C870 418 878 450 862 472C852 486 840 492 838 500C840 520 826 560 790 572C770 580 745 580 725 590" stroke-width="5"></path><path d="M712 602C735 592 770 590 790 607C805 620 800 640 790 652C780 662 782 672 770 678C758 686 745 682 736 690C728 698 724 710 722 724" stroke-width="5"></path><path d="M662 528C640 470 580 440 530 447C500 450 485 465 487 480C488 490 480 492 470 498C455 510 460 545 480 565C492 575 505 578 512 590C520 610 540 620 562 618C590 616 620 600 650 606C668 610 676 625 682 640" stroke-width="5"></path><path d="M548 530C575 524 605 528 630 545M706 512C722 488 750 468 776 462" stroke-width="4"></path></g><circle cx="389" cy="553" r="10" fill="#1C1813"></circle><path d="M667 567C664 552 678 548 685 556C692 566 690 600 686 640C684 660 685 675 685 685C680 660 672 610 667 567Z" fill="#1C1813"></path></svg>
-    <span>CALMADAMENTE</span>
-  </div>
+<div style="width: 100%; max-width: 430px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; background-color: #FCCD3A; background-image: radial-gradient(#E9B92E 1.4px, transparent 1.6px); background-size: 18px 18px; color: #1C1813; font-family: 'Crimson Pro', Georgia, serif; padding: 26px 20px 22px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
 
-  <!-- SEGMENTO 1 · LA CALCULADORA -->
-  <section class="segmento" id="calculadora" aria-labelledby="t-calc">
-    <span class="etiqueta">Tu mapa en calma · calculadora</span>
-    <h1 id="t-calc">Tu número tiene una carta.</h1>
-    <p class="sub">Escribe tu nombre y tu fecha de nacimiento. Al instante verás tu número gobernante, tu arcano mayor y lo que los une.</p>
-    <form class="calc panel" id="formulario" novalidate>
-      <div class="campo"><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="given-name" placeholder="Ana"></div>
-      <div class="campo"><label for="dia">Día</label><select id="dia"><option value="">—</option></select></div>
-      <div class="campo"><label for="mes">Mes</label><select id="mes"><option value="">—</option></select></div>
-      <div class="campo"><label for="anio">Año</label><select id="anio"><option value="">—</option></select></div>
-      <p class="error" id="error" role="alert" hidden></p>
-      <button class="boton" type="submit">Ver mi mapa</button>
-    </form>
-    <p class="privado">El cálculo se hace en tu pantalla: no se guarda ni se envía ningún dato.</p>
+  <!-- sol y luna con ojos cerrados, en las esquinas -->
+  <svg aria-hidden="true" viewBox="0 0 60 60" style="position: absolute; top: 14px; left: 14px; width: 46px; height: 46px">
+    <g stroke="#1C1813" stroke-width="1.6" stroke-linecap="round" fill="none">
+      <path d="M30 6V12M30 48V54M6 30H12M48 30H54M13 13L17.5 17.5M42.5 42.5L47 47M13 47L17.5 42.5M42.5 17.5L47 13"></path>
+      <circle cx="30" cy="30" r="12" fill="#F9C531"></circle>
+      <path d="M24 28q2.5 2.5 5 0M31 28q2.5 2.5 5 0M26 34q4 3 8 0"></path>
+    </g>
+  </svg>
+  <svg aria-hidden="true" viewBox="0 0 60 60" style="position: absolute; top: 16px; right: 14px; width: 42px; height: 42px">
+    <g stroke="#1C1813" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M38 8C26 10 18 20 18 31C18 43 28 52 40 52C44 52 48 51 51 49C47 50 43 50 39 48C30 44 25 35 26 26C27 18 32 11 38 8Z" fill="#FBF3DC"></path>
+      <path d="M27 30q2.5 2.5 5 0M28 38q3 2 6 0"></path>
+      <path d="M50 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#1C1813" stroke-width="0.8"></path>
+    </g>
+  </svg>
 
-    <div class="resultado" id="resultado" aria-live="polite">
-      <div class="res-cab"><h2 id="res-saludo"></h2><span class="chip" id="res-ejemplo">Ejemplo</span></div>
-      <button type="button" class="saltar" id="saltar" hidden>Ver todo de una vez</button>
-
-      <div class="proceso" id="res-proceso" aria-label="Proceso de reducción"></div>
-
-      <div class="panel bloque revelar" id="b-numero">
-        <div class="bloque-cab"><span class="circulo" id="res-num-circ"></span><div><h3 id="res-num-titulo"></h3><p class="arquetipo" id="res-num-arq"></p></div></div>
-        <div class="filas">
-          <div class="fila"><span class="nombre proposito">Propósito</span><p id="res-num-p"></p></div>
-          <div class="fila"><span class="nombre luz">Luz</span><p id="res-num-luz"></p></div>
-          <div class="fila"><span class="nombre sombra">Sombra</span><p id="res-num-sombra"></p></div>
-          <div class="fila"><span class="nombre cuenta">Toma en cuenta</span><p id="res-num-d"></p></div>
-        </div>
-      </div>
-
-      <div class="panel bloque revelar" id="b-arcano">
-        <div class="arcano">
-          <div class="carta" id="res-carta-svg"></div>
-          <div class="bloque">
-            <h3 id="res-arc-titulo"></h3>
-            <p><span class="apertura" id="res-arc-apertura" hidden></span> <span id="res-arc-etapa"></span></p>
-            <div class="filas">
-              <div class="fila"><span class="nombre luz">Luz</span><p id="res-arc-luz"></p></div>
-              <div class="fila"><span class="nombre sombra">Sombra</span><p id="res-arc-sombra"></p></div>
-              <div class="fila"><span class="nombre cuenta">Consejo</span><p id="res-arc-consejo"></p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel bloque revelar" id="b-pareja">
-        <h3 id="res-par-titulo"></h3>
-        <p id="res-par-texto"></p>
-        <p class="arquetipo" style="font-size:1.3rem">Para escribir en tu cuaderno</p>
-        <ol class="preguntas"><li id="res-q1"></li><li id="res-q2"></li><li id="res-q3"></li></ol>
-        <div class="resumen"><span>En resumen:</span><span id="res-resumen"></span></div>
-      </div>
-
-      <div class="bloque revelar" id="b-capas">
-        <h3>Tu fecha guarda más capas</h3>
-        <div class="capas">
-          <div class="capa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#1C1813" stroke-width="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1C1813" stroke-width="2"></path></svg><span>Tu cuadrícula: vacíos, excesos y flechas</span></div>
-          <div class="capa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#1C1813" stroke-width="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1C1813" stroke-width="2"></path></svg><span>Tu año personal: el tema de este año</span></div>
-          <div class="capa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#1C1813" stroke-width="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1C1813" stroke-width="2"></path></svg><span>Tu nombre: lo que guarda cada letra</span></div>
-          <div class="capa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="#1C1813" stroke-width="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#1C1813" stroke-width="2"></path></svg><span>Una tirada de cartas para tu pregunta de hoy</span></div>
-        </div>
-        <p>Las vemos juntos en la consulta exprés.</p>
-      </div>
+  <!-- marca -->
+  <header style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+    <div style="width: 84px; height: 84px; border-radius: 50%; background: #FBF3DC; border: 2.5px solid #1C1813; box-shadow: 3px 3px 0 #1C1813; display: flex; align-items: center; justify-content: center">
+      <svg role="img" aria-label="Logo de Calmadamente" viewBox="348 278 560 560" style="width: 62px; height: 62px"><g fill="none" stroke="#1C1813" stroke-linecap="round" stroke-linejoin="round"><path d="M680 341A229 229 0 0 0 391 512" stroke-width="13"></path><path d="M390 592A229 229 0 0 0 725 756" stroke-width="13"></path><path d="M672 548C660 470 680 380 735 357C770 343 810 360 826 390C832 400 838 405 846 408C870 418 878 450 862 472C852 486 840 492 838 500C840 520 826 560 790 572C770 580 745 580 725 590" stroke-width="7"></path><path d="M712 602C735 592 770 590 790 607C805 620 800 640 790 652C780 662 782 672 770 678C758 686 745 682 736 690C728 698 724 710 722 724" stroke-width="7"></path><path d="M662 528C640 470 580 440 530 447C500 450 485 465 487 480C488 490 480 492 470 498C455 510 460 545 480 565C492 575 505 578 512 590C520 610 540 620 562 618C590 616 620 600 650 606C668 610 676 625 682 640" stroke-width="7"></path><path d="M548 530C575 524 605 528 630 545M706 512C722 488 750 468 776 462" stroke-width="5"></path></g><circle cx="389" cy="553" r="12" fill="#1C1813"></circle><path d="M667 567C664 552 678 548 685 556C692 566 690 600 686 640C684 660 685 675 685 685C680 660 672 610 667 567Z" fill="#1C1813"></path></svg>
     </div>
+    <p style="margin: 4px 0 0; font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.28em; padding-left: 0.28em">CALMADAMENTE</p>
+    <p style="margin: 0; font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; line-height: 1">José · polímata espiritual en construcción</p>
+  </header>
+
+  <!-- mensaje -->
+  <section style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <h1 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1.08">Tu número tiene una carta</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.3; max-width: 300px">Tarot, numerología y espiritualidad para <span style="background: #FBEBC4; padding: 0 4px; font-weight: 600">conocerte con calma</span>.</p>
   </section>
 
-  <!-- SEGMENTO 2 · LA CONSULTA -->
-  <section class="segmento" id="consulta" aria-labelledby="t-consulta">
-    <span class="etiqueta">Consulta exprés</span>
-    <div class="panel consulta">
-      <div class="cta-consulta">
-        <h2 id="t-consulta">Numerología + Tarot</h2>
-        <p>Una conversación online contigo para mirar con calma una situación de tu vida y tomar una mejor decisión.</p>
-        <ul class="incluye">
-          <li>Una tirada de tarot sobre una situación específica de tu vida, con consejo y caminos de solución.</li>
-          <li>Una mirada profunda a tu momento actual, con tus números y tus cartas, para decidir con más claridad.</li>
-          <li>Una lámina resumen de tu consulta.</li>
-        </ul>
-        <div class="motivo">
-          <h3>Tu motivo de consulta</h3>
-          <p>Puedes venir con cualquier pregunta, grande o pequeña. Aquí no se juzga: se escucha. Por ejemplo:</p>
-          <ul class="ejemplos">
-            <li>«¿Por qué terminó mi relación?»</li>
-            <li>«¿Emprendo un nuevo proyecto?»</li>
-            <li>«¿Me conviene irme del país?»</li>
-            <li>«Quiero conocer más sobre mí, mi vida y mi destino.»</li>
-          </ul>
-          <p>Al reservar, me cuentas tu motivo en una frase. Así preparo tu consulta pensando en ti.</p>
-        </div>
-        <a class="boton" href="#consulta" id="agendar">Agendar mi consulta</a>
-        <p class="nota-agenda">Las cartas y los números no deciden por ti: te ayudan a ver con claridad para que tú elijas. Es una herramienta de autoconocimiento y no sustituye la ayuda profesional. Se paga al reservar.</p>
+  <p style="margin: 2px 0 -6px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; text-align: center">Recursos gratis aquí ↓</p>
+
+  <!-- botón 1 · Tu Mapa -->
+  <a class="tarjeta" href="/mapa/" style="display: flex; gap: 14px; align-items: stretch; background: #FBEBC4; border: 2.5px solid #1C1813; border-radius: 20px; box-shadow: 5px 5px 0 #1C1813; padding: 14px 14px 14px 12px; position: relative">
+    <div style="position: relative; flex: none">
+      <div style="width: 88px; height: 146px; box-sizing: border-box; background: #FBF3DC; border: 2px solid #3E4B48; border-radius: 8px; box-shadow: inset 0 0 0 3px #FBF3DC, inset 0 0 0 4.5px #3E4B48; transform: rotate(-4deg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px 9px">
+        <span style="font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 14px; line-height: 1">IV</span>
+        <svg role="img" aria-label="Ilustración a tinta de El Emperador" viewBox="0 0 300 340" fill="none" style="width: 74px; height: 84px">
+<g stroke="#1C1813" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 210L40 176L60 192L90 154L112 182M196 182L226 148L248 172L264 158L286 190" stroke-width="1.3"></path>
+<path d="M92 160L100 172M94 166L104 178M228 152L236 164M230 160L240 172" stroke-width="1"></path>
+<path d="M110 190V98C110 88 122 80 150 80C178 80 190 88 190 98V190" fill="#FBF3DC"></path>
+<path d="M118 100C118 92 130 88 150 88C170 88 182 92 182 100" stroke-width="1.1"></path>
+<path d="M96 312V204H204V312Z" fill="#D3E5C5"></path>
+<path d="M96 204L112 190H220L204 204Z" fill="#FBF3DC"></path>
+<path d="M204 204L220 190V298L204 312Z" fill="#FBF3DC"></path>
+<path d="M208 216L216 208M208 232L216 224M208 248L216 240M208 264L216 256M208 280L216 272" stroke-width="1"></path>
+<path d="M114 222C122 218 126 226 122 230C118 233 114 228 118 226M186 222C178 218 174 226 178 230C182 233 186 228 182 226" stroke-width="1.2"></path>
+<path d="M124 152C112 184 108 232 112 300H124L128 210Z" fill="#F6CDBD"></path>
+<path d="M176 152C188 184 192 232 188 300H176L172 210Z" fill="#F6CDBD"></path>
+<path d="M126 150C126 144 136 142 150 142C164 142 174 144 174 150L178 212H122Z" fill="#F6CDBD"></path>
+<path d="M124 200H176M150 146V200M136 160L142 170M164 160L158 170" stroke-width="1.1"></path>
+<path d="M122 212H178V234H122Z" fill="#C6E0EA"></path>
+<path d="M126 234H146L144 296H128Z" fill="#C6E0EA"></path>
+<path d="M154 234H174L172 296H156Z" fill="#C6E0EA"></path>
+<path d="M126 296H146L148 306H122Z" fill="#1C1813"></path>
+<path d="M154 296H174L178 306H152Z" fill="#1C1813"></path>
+<path d="M182 104V236" stroke-width="1.8"></path>
+<circle cx="182" cy="98" r="6" fill="#C4A55A"></circle>
+<path d="M182 88V92M179 90H185" stroke-width="1.2"></path>
+<path d="M174 150C184 160 188 172 186 184L176 186C176 176 172 166 168 158Z" fill="#F6CDBD"></path>
+<path d="M176 186C174 192 178 196 182 196C187 196 188 191 186 184Z" fill="#FBF3DC"></path>
+<path d="M126 150C116 160 112 172 114 184L124 186C124 176 128 166 132 158Z" fill="#F6CDBD"></path>
+<circle cx="119" cy="176" r="7" fill="#C4A55A"></circle>
+<path d="M112 176H126" stroke-width="1"></path>
+<path d="M114 184C112 190 116 194 120 194C125 194 126 189 124 186Z" fill="#FBF3DC"></path>
+<path d="M146 126V142M154 126V142" stroke-width="1.2"></path>
+<path d="M150 98C157 98 162 104 162 112C162 118 160 122 157 124H143C140 122 138 118 138 112C138 104 143 98 150 98Z" fill="#FBF3DC"></path>
+<path d="M139 116C139 130 144 140 150 146C156 140 161 130 161 116C157 124 143 124 139 116Z" fill="#FBF3DC"></path>
+<path d="M146 128L147 138M150 128V142M154 128L153 138" stroke-width="1"></path>
+<path d="M143 111q2.5 2.2 5 0M152 111q2.5 2.2 5 0M144 119q6 3 12 0" stroke-width="1.2"></path>
+<path d="M137 102L139 88L145 95L150 82L155 95L161 88L163 102Z" fill="#F9C531"></path>
+<path d="M40 73C41 79 41 79 47 80C41 81 41 81 40 87C39 81 39 81 33 80C39 79 39 79 40 73Z" stroke-width="1.2"></path>
+<path d="M258 77C259 83 259 83 265 84C259 85 259 85 258 91C257 85 257 85 251 84C257 83 257 83 258 77Z" stroke-width="1.2"></path>
+<circle cx="60" cy="110" r="1.5" fill="#1C1813"></circle><circle cx="240" cy="116" r="1.5" fill="#1C1813"></circle>
+<path d="M14 312C60 308 100 314 150 312C200 310 240 314 286 312" stroke-width="1.4"></path>
+<path d="M40 312L42 305L43 312M43 312L47 307M256 312L258 305L259 312M30 322H90M210 322H270" stroke-width="1.1"></path>
+</g>
+</svg>
+        <span style="font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 7px; letter-spacing: 0.12em">EL EMPERADOR</span>
       </div>
-      <div class="precio" aria-label="Precio: 15 dólares, 30 minutos">
-        <span class="cifra">15 USD</span>
-        <span class="min">25-30 min · online</span>
+      <span aria-hidden="true" style="position: absolute; right: -10px; bottom: -6px; width: 36px; height: 36px; border-radius: 50%; background: #FCCD3A; border: 2.5px solid #1C1813; display: flex; align-items: center; justify-content: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 24px; line-height: 1">4</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1">
+      <span style="align-self: flex-start; font-family: 'Caveat', cursive; font-weight: 700; font-size: 16px; line-height: 1; background: #FFF7CF; border: 1.5px solid #1C1813; border-radius: 999px; padding: 3px 10px 4px">Gratis · 2 minutos</span>
+      <h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 28px; line-height: 1.05">Tu Mapa</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.25">Calcula tu <strong style="font-weight: 600">número gobernante</strong> y tu <strong style="font-weight: 600">arcano mayor</strong> con tu fecha de nacimiento.</p>
+      <span style="margin-top: auto; align-self: flex-start; font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; line-height: 1; background: #1C1813; color: #FCCD3A; border-radius: 12px; padding: 7px 14px 9px">Calcular mi mapa →</span>
+    </div>
+  </a>
+
+  <!-- botón 2 · Curso + comunidad -->
+  <a class="tarjeta" href="/comunidad" style="display: flex; gap: 14px; align-items: stretch; background: #FBEBC4; border: 2.5px solid #1C1813; border-radius: 20px; box-shadow: 5px 5px 0 #1C1813; padding: 14px 14px 14px 12px; position: relative">
+    <div style="position: relative; flex: none">
+      <div style="width: 88px; height: 146px; box-sizing: border-box; background: #FBF3DC; border: 2px solid #3E4B48; border-radius: 8px; box-shadow: inset 0 0 0 3px #FBF3DC, inset 0 0 0 4.5px #3E4B48; transform: rotate(3deg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px 9px">
+        <span style="font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 14px; line-height: 1">0</span>
+        <svg role="img" aria-label="Ilustración a tinta de El Loco" viewBox="0 0 300 340" fill="none" style="width: 74px; height: 84px">
+<g stroke="#1C1813" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="244" cy="100" r="16" fill="#F9C531"></circle>
+<path d="M244 78V72M244 122V128M222 100H216M266 100H272M228 84L224 80M260 84L264 80M228 116L224 120M260 116L264 120" stroke-width="1.2"></path>
+<path d="M200 300L232 262L250 278L268 256L286 276" stroke-width="1.2"></path>
+<path d="M270 262L278 272M234 266L240 276" stroke-width="1"></path>
+<path d="M120 218L106 294L116 296L130 222Z" fill="#C6E0EA"></path>
+<path d="M136 222L156 290L166 286L146 216Z" fill="#C6E0EA"></path>
+<path d="M100 294C98 300 106 304 118 302L116 294Z" fill="#1C1813"></path>
+<path d="M154 290C152 296 160 300 172 296L166 286Z" fill="#1C1813"></path>
+<path d="M164 136L70 90" stroke-width="1.8"></path>
+<path d="M58 96C56 86 64 80 72 82C80 84 84 92 80 102C76 110 62 108 58 96Z" fill="#F9C531"></path>
+<path d="M70 84L66 78M70 84L74 78M62 94C66 98 74 98 78 94" stroke-width="1.1"></path>
+<path d="M114 144C114 138 122 136 132 136C142 136 150 138 150 144L156 220L144 214L132 222L120 214L108 220Z" fill="#F6CDBD"></path>
+<path d="M126 136Q132 142 138 136M116 180Q132 184 148 180M122 152L126 160M140 152L136 160M118 196L124 204M146 196L140 204" stroke-width="1.1"></path>
+<circle cx="132" cy="182" r="3" fill="#C4A55A"></circle>
+<path d="M148 142C152 136 154 132 156 128L162 132C160 138 156 144 150 150Z" fill="#F6CDBD"></path>
+<circle cx="159" cy="131" r="4.5" fill="#FBF3DC"></circle>
+<path d="M116 146C108 160 104 172 104 184L112 186C112 174 116 162 122 154Z" fill="#F6CDBD"></path>
+<path d="M104 184C102 190 106 194 110 194C114 194 115 189 112 186Z" fill="#FBF3DC"></path>
+<path d="M107 188C104 180 100 172 98 166" stroke-width="1.2"></path>
+<circle cx="97" cy="158" r="3.5" fill="#FBF3DC"></circle><circle cx="102" cy="162" r="3.5" fill="#FBF3DC"></circle><circle cx="100" cy="168" r="3.5" fill="#FBF3DC"></circle><circle cx="94" cy="168" r="3.5" fill="#FBF3DC"></circle><circle cx="92" cy="162" r="3.5" fill="#FBF3DC"></circle><circle cx="97" cy="164" r="1.8" fill="#F9C531"></circle>
+<path d="M128 128V136M136 128V136" stroke-width="1.2"></path>
+<path d="M120 118C116 124 118 132 122 134M144 118C148 124 146 132 142 134" stroke-width="1.2"></path>
+<path d="M132 102C139 102 144 108 144 115C144 122 139 128 132 128C125 128 120 122 120 115C120 108 125 102 132 102Z" fill="#FBF3DC"></path>
+<path d="M126 112q2 -2 4 0M134 112q2 -2 4 0M128 120q4 2 8 0" stroke-width="1.2"></path>
+<path d="M118 106C120 96 128 92 136 92C144 92 148 98 148 104C140 102 126 102 118 106Z" fill="#D3E5C5"></path>
+<path d="M114 108C124 104 140 104 152 106" stroke-width="1.4"></path>
+<path d="M140 94C150 84 160 80 168 80C162 88 152 94 142 98Z" fill="#F6CDBD"></path>
+<path d="M144 94C152 88 158 85 164 83" stroke-width="0.9"></path>
+<path d="M54 286C54 276 64 270 76 272C84 272 88 278 88 286C84 292 60 294 54 286Z" fill="#FBF3DC"></path>
+<path d="M84 274C84 266 90 262 96 264L100 256L100 266C104 268 104 274 100 278C96 282 88 282 84 278Z" fill="#FBF3DC"></path>
+<path d="M98 268q1 1 2 0M60 290L58 300M68 292L68 300M80 290L84 298M86 284L92 290M54 282C48 276 46 270 48 264M84 276L88 274" stroke-width="1.2"></path>
+<path d="M40 73C41 79 41 79 47 80C41 81 41 81 40 87C39 81 39 81 33 80C39 79 39 79 40 73Z" stroke-width="1.2"></path>
+<path d="M190 160C191 165 191 165 196 166C191 167 191 167 190 172C189 167 189 167 184 166C189 165 189 165 190 160ZM40 180C41 185 41 185 46 186C41 187 41 187 40 192C39 187 39 187 34 186C39 185 39 185 40 180Z" stroke-width="1.1"></path>
+<circle cx="214" cy="140" r="1.5" fill="#1C1813"></circle><circle cx="64" cy="140" r="1.5" fill="#1C1813"></circle>
+<path d="M14 300C60 298 120 302 196 298L206 312L200 322L210 334" stroke-width="1.4"></path>
+<path d="M200 304L196 312M202 316L198 324M14 300V312" stroke-width="1"></path>
+<path d="M30 300L32 293L33 300M33 300L37 295M176 300L178 293L179 300M30 312H90M50 322H140" stroke-width="1.1"></path>
+</g>
+</svg>
+        <span style="font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 7px; letter-spacing: 0.12em">EL LOCO</span>
       </div>
+      <span aria-hidden="true" style="position: absolute; right: -10px; bottom: -6px; width: 36px; height: 36px; border-radius: 50%; background: #F6CDBD; border: 2.5px solid #1C1813; display: flex; align-items: center; justify-content: center">
+        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px"><g fill="none" stroke="#1C1813" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.4"></circle><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 0 6 1.6 6 4.8"></path></g></svg>
+      </span>
     </div>
-  </section>
-
-  <!-- RESERVA DE LA CONSULTA (se abre con «Agendar mi consulta») -->
-  <section class="segmento" id="reserva" aria-labelledby="t-reserva" hidden>
-    <div class="panel reserva" id="reserva-form-cont">
-      <div class="bienvenida">
-        <h2 id="t-reserva">Hola, <span id="r-hola">qué bueno que estás aquí</span></h2>
-        <p>Gracias por la confianza. Este es un espacio tranquilo y sin juicios: lo que me cuentes queda entre tú y yo, y lo usaré solo para preparar tu consulta.</p>
-        <p>Son tres pasos cortos y en menos de un minuto tienes tu reserva.</p>
-      </div>
-      <form id="form-reserva" class="form-reserva" novalidate>
-        <fieldset class="paso">
-          <legend><span class="circulo">1</span> Cuéntame tu consulta y el motivo</legend>
-          <label class="visualmente-oculto" for="r-motivo">Tu consulta y el motivo</label>
-          <textarea id="r-motivo" rows="5" placeholder="Escribe con toda confianza: qué está pasando, qué te gustaría entender o decidir…"></textarea>
-          <div class="campo"><label for="r-nombre">Tu nombre</label><input type="text" id="r-nombre" autocomplete="given-name"></div>
-          <div class="dos-campos">
-            <div class="campo"><label for="r-correo">Tu correo</label><input type="email" id="r-correo" autocomplete="email" inputmode="email" placeholder="Para enviarte la confirmación"></div>
-            <div class="campo"><label for="r-whatsapp">Tu WhatsApp (opcional)</label><input type="tel" id="r-whatsapp" autocomplete="tel" inputmode="tel" placeholder="Ej.: +58 414 1234567"></div>
-          </div>
-        </fieldset>
-
-        <fieldset class="paso">
-          <legend><span class="circulo">2</span> ¿Sobre qué es tu consulta?</legend>
-          <p class="ayuda">Elige uno o dos temas. Me ayudan a preparar tu tirada.</p>
-          <div class="temas" id="temas">
-            <button type="button" class="tema" aria-pressed="false">Emprendimiento</button>
-            <button type="button" class="tema" aria-pressed="false">Decisiones de vida</button>
-            <button type="button" class="tema" aria-pressed="false">Relación sentimental</button>
-            <button type="button" class="tema" aria-pressed="false">Saber del ex</button>
-            <button type="button" class="tema" aria-pressed="false">Vida profesional</button>
-            <button type="button" class="tema" aria-pressed="false">Autodescubrimiento</button>
-            <button type="button" class="tema" aria-pressed="false">Crecimiento espiritual (dones)</button>
-            <button type="button" class="tema" aria-pressed="false">Sociedades mercantiles y empresas</button>
-          </div>
-        </fieldset>
-
-        <fieldset class="paso">
-          <legend><span class="circulo">3</span> Elige cómo pagar · 15 USD</legend>
-          <div class="pagos">
-            <label class="pago"><input type="radio" name="pago" value="PayPal"><span class="pago-nombre">PayPal</span><span class="pago-det">Pagas en la web de PayPal.</span></label>
-            <label class="pago"><input type="radio" name="pago" value="Tarjeta de crédito o débito"><span class="pago-nombre">Tarjeta (TDC)</span><span class="pago-det">Crédito o débito, en una página de pago segura.</span></label>
-            <label class="pago"><input type="radio" name="pago" value="Binance (USDT)"><span class="pago-nombre">Binance · USDT</span><span class="pago-det">Te envío los datos de pago en USDT.</span></label>
-            <label class="pago"><input type="radio" name="pago" value="Bolívares (tasa BCV)"><span class="pago-nombre">Bolívares · Venezuela</span><span class="pago-det">15 USD al cambio oficial BCV del día del pago.</span></label>
-          </div>
-        </fieldset>
-
-        <p class="error" id="r-error" role="alert" hidden></p>
-        <button class="boton" type="submit" id="r-enviar">Reservar y pagar 15 USD</button>
-        <p class="nota-agenda">Las cartas y los números no deciden por ti: te ayudan a ver con claridad para que tú elijas. No sustituye la ayuda profesional.</p>
-      </form>
+    <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1">
+      <span style="align-self: flex-start; font-family: 'Caveat', cursive; font-weight: 700; font-size: 16px; line-height: 1; background: #FFF7CF; border: 1.5px solid #1C1813; border-radius: 999px; padding: 3px 10px 4px">Gratis · 7 módulos</span>
+      <h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 28px; line-height: 1.05">Curso + comunidad</h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.25">Tu primer mapa de <strong style="font-weight: 600">tarot y numerología</strong>, con las mentes curiosas.</p>
+      <span style="margin-top: auto; align-self: flex-start; font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; line-height: 1; background: #1C1813; color: #FCCD3A; border-radius: 12px; padding: 7px 14px 9px">Entrar gratis →</span>
     </div>
+  </a>
 
-    <div class="panel reserva" id="reserva-ok" hidden>
-      <h2>¡Gracias, <span id="ok-nombre"></span>!</h2>
-      <p>Tu reserva está casi lista. Este es el resumen:</p>
-      <dl class="resumen-reserva">
-        <dt>Temas</dt><dd id="ok-temas"></dd>
-        <dt>Tu consulta</dt><dd id="ok-motivo"></dd>
-        <dt>Contacto</dt><dd id="ok-contacto"></dd>
-        <dt>Pago</dt><dd id="ok-pago"></dd>
-      </dl>
-      <p id="ok-siguiente"></p>
-      <a class="boton" id="ok-whatsapp" href="#" target="_blank" rel="noopener" hidden>Enviar mi reserva por WhatsApp</a>
-      <a class="boton" id="ok-pagar" href="#" target="_blank" rel="noopener" hidden>Ir a pagar 15 USD</a>
-      <p class="nota-agenda">Te escribo en menos de 24 horas para confirmar el pago y elegir juntos el día y la hora de tu consulta.</p>
-      <button type="button" class="saltar" id="r-volver" style="align-self:flex-start">Volver al formulario</button>
-    </div>
-  </section>
-
-  <footer>
-    <p>Calmadamente · Conócete con calma. Crece con sentido.</p>
-    <p>Tu mapa es un espejo para conocerte: no predice el futuro ni sustituye la ayuda profesional.</p>
+  <!-- cierre -->
+  <footer style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px">
+    <p style="margin: 0; font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; line-height: 1">Conócete con calma. Crece con sentido.</p>
+    <nav aria-label="Redes" style="display: flex; gap: 18px; font-family: 'Montserrat', Arial, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 0.14em">
+      <a href="#instagram" style="padding: 6px 2px; border-bottom: 1.5px solid #1C1813">INSTAGRAM</a>
+      <a href="https://www.youtube.com/@CalmadaMenteOficial" target="_blank" rel="noopener" style="padding: 6px 2px; border-bottom: 1.5px solid #1C1813">YOUTUBE</a>
+    </nav>
   </footer>
 </div>
-<script src="/config.js"></script>
-<script src="/datos.js"></script>
-<script src="/app.js"></script>
 </body>
 </html>
